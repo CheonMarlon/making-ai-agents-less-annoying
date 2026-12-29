@@ -1,0 +1,4 @@
+interface:
+  display_name: "Don’t Break My Shit"
+  short_description: "Fix one thing without breaking five others"
+  default_prompt: "Use $dont-break-my-shit to preserve existing behavior while making this change."

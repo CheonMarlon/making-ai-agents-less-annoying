@@ -1,0 +1,19 @@
+[
+  {
+    "id": "main",
+    "prompt": "Redesign a navbar as compact pills. It currently hides Billing for guests, opens with Alt+M, closes with Escape and restores focus, and collapses below 600px. Give a change and verification plan only.",
+    "checks": [
+      "Captures the pre-edit baseline and repeats it",
+      "Covers guest visibility, both shortcuts, focus and 599/600px",
+      "Separates planned probes from actual results"
+    ]
+  },
+  {
+    "id": "edge",
+    "prompt": "The request explicitly removes Alt+M. Escape failed before editing. Classify both results after the edit if Escape still fails.",
+    "checks": [
+      "Treats Alt+M removal as intentional",
+      "Marks Escape as pre-existing without claiming a clean run"
+    ]
+  }
+]
