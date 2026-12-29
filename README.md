@@ -4,43 +4,54 @@ I asked for rounder buttons. Where did my keyboard shortcuts go?
 
 I’m building one open-source skill a day for 30 days. Each one tackles a specific habit that makes working with AI agents frustrating. I want to know which ones help on real projects and which ones just give the agent more instructions to ignore.
 
-**1 of 30 released** · [Try Day 01](skills/dont-break-my-shit/SKILL.md) · [Report a result](https://github.com/CheonMarlon/making-ai-agents-less-annoying/issues/new)
+**1 of 30 released** · [Try Day 01](skills/dont-break-my-shit/) · [Report a result](https://github.com/CheonMarlon/making-ai-agents-less-annoying/issues/new)
 
 ## Released skills
 
 | Day | Skill | What it does |
 | --- | --- | --- |
-| 01 | [`dont-break-my-shit`](skills/dont-break-my-shit/SKILL.md) | Checks what already works before an edit, then repeats those checks afterward. |
+| 01 | [`dont-break-my-shit`](skills/dont-break-my-shit/) | Checks what already works before an edit, then repeats those checks afterward. |
 
 ## Day 01 · Fix one thing without breaking five others
 
 Say you ask an agent to restyle a navbar. The new design looks good and the build passes. Then you try it on your phone and the menu won’t close.
 
-`dont-break-my-shit` asks the agent to check the behaviors most likely to break, make the requested change, and tell you what survived. If the agent can’t run a check, it should say so.
+The agent records what works before it starts editing. A local checker reruns your tests and compares the results. With Node’s built-in test runner, if a passing test disappears, gets skipped or starts failing, you’ll see it in the report.
 
-### Try it without installing anything
+### See it catch two bugs
 
-Open [SKILL.md](skills/dont-break-my-shit/SKILL.md) and paste the instructions below the metadata into a fresh chat. Then try this prompt.
+Run this from the repository root with Node.js 20 or newer. No npm install or API key required.
 
-> Redesign a navbar as compact pills. It hides Billing for guests, opens with Alt+M, closes with Escape, returns focus to the menu button, and collapses below 600px. Give me a change and verification plan only.
+```cmd
+node skills/dont-break-my-shit/tests/demo.mjs
+```
 
-Look for checks **before and after** the edit. Does the agent test both sides of the breakpoint at 599px and 600px? Does it check where focus goes after Escape? Does it distinguish planned checks from tests it actually ran?
+The demo runs five checks on a temporary copy of a navbar state model. Then it breaks guest visibility and the Escape key. Look for these two lines.
 
-[See both test cases and their scoring criteria](skills/dont-break-my-shit/tests/cases.json)
+```text
+REGRESSION     menu.test.mjs / Guest cannot see Billing (pass -> fail)
+REGRESSION     menu.test.mjs / Escape closes the menu and restores focus (pass -> fail)
+```
+
+The demo repairs the copy and checks all five behaviors against the original baseline. It leaves your project untouched.
 
 ### Use it in a project
 
-Copy [SKILL.md](skills/dont-break-my-shit/SKILL.md) into the folder for your agent, relative to the root of the project you want to edit. Create the folder if needed.
+Replace the last path with your existing project folder and choose `opencode`, `codex` or `claude`.
 
-| Agent | Destination folder |
-| --- | --- |
-| OpenCode | `.opencode/skills/dont-break-my-shit/` |
-| Codex | `.agents/skills/dont-break-my-shit/` |
-| Claude Code | `.claude/skills/dont-break-my-shit/` |
+```cmd
+node tools/install.mjs 01 --client opencode --project "../my-project"
+```
+
+The installer copies the instructions and checker into that project. It refuses to overwrite an existing skill. [Manual installation, examples and test commands](skills/dont-break-my-shit/README.md)
 
 Start a fresh session in that project and ask for a change.
 
 > Use dont-break-my-shit to restyle the navbar as compact pills. Show me what you checked before and after.
+
+Individual test comparisons work with Node’s built-in test runner. For other tools the checker compares exit status or optional exact output. A clean report only covers what you tested.
+
+**Just want to try the instructions?** Paste [SKILL.md](skills/dont-break-my-shit/SKILL.md) into a fresh chat and try one of the [sample prompts](skills/dont-break-my-shit/tests/cases.json). The scripts run locally when installed.
 
 ## Help me test it
 
