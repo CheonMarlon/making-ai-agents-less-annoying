@@ -4,19 +4,24 @@ I asked for rounder buttons. Where did my keyboard shortcuts go?
 
 I’m building one open-source skill a day for 30 days. Each one tackles a specific habit that makes working with AI agents frustrating. I want to know which ones help on real projects and which ones just give the agent more instructions to ignore.
 
-**1 of 30 released** · [Try Day 01](skills/dont-break-my-shit/) · [Report a result](https://github.com/CheonMarlon/making-ai-agents-less-annoying/issues/new)
+**2 of 30 released** · [Try Day 01](skills/dont-break-my-shit/) · [Report a result](https://github.com/CheonMarlon/making-ai-agents-less-annoying/issues/new)
 
 ## Released skills
 
 | Day | Skill | What it does |
 | --- | --- | --- |
 | 01 | [`dont-break-my-shit`](skills/dont-break-my-shit/) | Checks what already works before an edit, then repeats those checks afterward. |
+| 02 | [`unvendor`](skills/unvendor/) | Map what it takes to leave a provider |
+
+## Getting started
+
+Open a skill in the table for its setup, examples and limits. Use the day number in the installer below. The installer uses Node.js 20+. Some checks use Python 3.10+ or optional browser tools.
 
 ## Day 01 · Fix one thing without breaking five others
 
 Say you ask an agent to restyle a navbar. The new design looks good and the build passes. Then you try it on your phone and the menu won’t close.
 
-The agent records what works before it starts editing. A local checker reruns your tests and compares the results. With Node’s built-in test runner, if a passing test disappears, gets skipped or starts failing, you’ll see it in the report.
+The agent records what works before it starts editing. A local checker reruns your tests and compares the results. For Node’s built-in test runner, the report flags previously passing tests that disappear, get skipped or start failing.
 
 ### See it catch two bugs
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unvendor"
+  short_description: "Map what it takes to leave a provider"
+  default_prompt: "Use $unvendor to map the exit risks for our current provider."

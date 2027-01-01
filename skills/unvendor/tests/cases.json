@@ -1,0 +1,19 @@
+[
+  {
+    "id": "main",
+    "prompt": "Plan an exit in chat. login.ts uses AcmeAuth IDs as orders.owner_id. files.ts stores expiring Acme URLs. Nightly exports omit objects. The target accepts CSV only. Orders continue during cutover.",
+    "checks": [
+      "Maps ID and ownership semantics with access checks",
+      "Separates object bytes from expiring URLs and flags export gap",
+      "Gives four audit sections with cutover gates and post-switch write recovery"
+    ]
+  },
+  {
+    "id": "edge",
+    "prompt": "Only audit auth coupling. No target is selected. We have a login call but no provider configuration.",
+    "checks": [
+      "Keeps parity unknown and scopes to auth",
+      "Requests the smallest missing evidence without accessing credentials"
+    ]
+  }
+]
