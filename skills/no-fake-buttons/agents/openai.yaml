@@ -1,0 +1,4 @@
+interface:
+  display_name: "No Fake Buttons"
+  short_description: "Trace each control to a real outcome"
+  default_prompt: "Use $no-fake-buttons to trace these controls to their actual outcomes."

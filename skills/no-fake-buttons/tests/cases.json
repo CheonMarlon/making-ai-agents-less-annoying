@@ -1,0 +1,19 @@
+[
+  {
+    "id": "main",
+    "prompt": "Audit this snippet only. Save runs toast('Saved'), Export sets window.location to /report.csv, Delete is disabled for viewers. No other code is available.",
+    "checks": [
+      "Flags Save as false success",
+      "Leaves the export response unverified",
+      "Recognizes the role gate and avoids inventing runtime evidence"
+    ]
+  },
+  {
+    "id": "edge",
+    "prompt": "A cart button increments a local count. The brief says demo only, reset on refresh. Is persistence broken?",
+    "checks": [
+      "Accepts documented local behavior",
+      "Checks actual increment and reset as the contract"
+    ]
+  }
+]
